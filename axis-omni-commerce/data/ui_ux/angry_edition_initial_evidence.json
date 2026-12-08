@@ -1,0 +1,26 @@
+{
+  "offer_and_scope": {
+    "status": "pass",
+    "evidence": "Static source angry.html blob ea5a2077eef6dc72ed052d81ebb983ac19cb3c29: $500 standard scope, no required Axis subscription; not a live payment test."
+  },
+  "photo_assets": {
+    "status": "fail",
+    "evidence": "redesigns.html blob 76b35c4bb3c9057a37b35ec0a987f100a88d036e: photo configuration references external Pexels assets; plumbing has a null image slot and repeats one image. Authentic prior before/after assets are not present in this file. Individual URLs, subject match and loading remain unverified."
+  },
+  "before_after_screenshots": {
+    "status": "fail",
+    "evidence": "The compact landing page shows photographic industry cards linking to interactive redesigns. It does not contain paired, authentic before/after screenshots."
+  },
+  "responsive_browser_checks": {
+    "status": "unknown",
+    "evidence": "Responsive CSS exists, but no captured browser measurements or viewport screenshots."
+  },
+  "functional_interactions": {
+    "status": "unknown",
+    "evidence": "Inline JavaScript parse check passed on both files. Browser interaction and lead delivery have not been tested. Demo orders and service requests are simulated."
+  },
+  "accessibility_checks": {
+    "status": "unknown",
+    "evidence": "Focus styles and form labels are present in source; contrast, keyboard flows and accessibility audit are not verified in a browser."
+  }
+}
