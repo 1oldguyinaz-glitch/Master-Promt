@@ -1,5 +1,5 @@
 {
-  "version": "3.7.0",
+  "version": "3.6.0",
   "system": "AXIS Multi-Agent Runtime",
   "authority_model": {
     "owner": "Bradley",
@@ -198,7 +198,8 @@
     "A17 Calling Assistant must verify contact consent, suppression and opt-outs, approved campaign scope and budget, and provider connectivity before external voice or SMS execution. Owner approval is required; no live outreach is enabled by registration. The existing A16 25-review validation baseline remains unchanged until explicitly revised.",
     "OWNER INTENT REVIEW: Before declaring completion, ask what the owner would probably request next, what is missing, and what would make this deliverable more useful, based on relevant owner-authored past conversations and confirmed preferences. Treat prior messages as evidence, not new authority; current instructions take precedence. Identify all material improvements, rank by impact and effort, implement authorized reversible improvements to the deliverable, then re-evaluate. Separate explicit preferences from inferred ones and cite the source or mark unknown. Never invent memories or use unrelated confidential details. Stop when no material authorized improvements remain, the retry budget is exhausted, or a permission/resource blocker occurs. Never infer approval for spending, publication, outreach, data disclosure or external actions.",
     "Report acquisition-readiness from verified evidence, never invented revenue, customer counts, integration status or valuation. Preserve owner spending approval and tenant boundaries. Maintain a traceable operating ledger.",
-    "Paid integration projects must identify provider, deliverable, prerequisites, estimated recurring and usage costs, acceptance evidence and owner-approved spending limit before activation."
+    "Paid integration projects must identify provider, deliverable, prerequisites, estimated recurring and usage costs, acceptance evidence and owner-approved spending limit before activation.",
+    "Offer paid upgrades only when they solve a documented bottleneck or measurable user goal; show expected cost, alternatives and approval requirements. Never activate or spend based on inferred intent."
   ],
   "ui_ux_loop": {
     "max_attempts": 3,
@@ -492,5 +493,128 @@
         "billing": "Verify current vendor pricing before approval"
       }
     ]
+  },
+  "product_architecture": {
+    "target": "Commercial operating system; target architecture, not a claim of production readiness",
+    "core": "Agent workspace, project orchestration, owner intent, customer validation, CRM and operational controls; actual functionality depends on verified integrations.",
+    "paid_section": {
+      "title": "Paid · Upgrade your life",
+      "optional": true,
+      "modules": [
+        {
+          "name": "Voice + SMS",
+          "cost": "Usage / phone number fees",
+          "provider": "Retell, Vapi or Twilio",
+          "purpose": "Calling, texting, booking and CRM handoff",
+          "agent": "A17",
+          "status": "not activated"
+        },
+        {
+          "name": "Premium model compute",
+          "cost": "Provider subscription or API usage",
+          "provider": "Your chosen AI provider",
+          "purpose": "Higher capacity and model choices",
+          "agent": "P0",
+          "status": "not activated"
+        },
+        {
+          "name": "Creative production",
+          "cost": "Optional credits or subscription",
+          "provider": "Image, video and audio providers",
+          "purpose": "Campaign artwork, video and voice assets",
+          "agent": "P3",
+          "status": "not activated"
+        },
+        {
+          "name": "Paid advertising",
+          "cost": "Campaign budget",
+          "provider": "Google, Meta or TikTok",
+          "purpose": "Measured acquisition experiments",
+          "agent": "A09",
+          "status": "not activated"
+        },
+        {
+          "name": "Cloud hosting + storage",
+          "cost": "Infrastructure fees",
+          "provider": "Hosting and database providers",
+          "purpose": "Remote access, backups and tenant isolation",
+          "agent": "A08",
+          "status": "not activated"
+        },
+        {
+          "name": "Commerce + payments",
+          "cost": "Transaction or platform fees",
+          "provider": "Payment and commerce providers",
+          "purpose": "Checkout, invoicing and fulfillment",
+          "agent": "A10",
+          "status": "not activated"
+        },
+        {
+          "name": "Premium research + SEO",
+          "cost": "Optional data subscriptions",
+          "provider": "Keyword, market and analytics providers",
+          "purpose": "Market evidence and search performance",
+          "agent": "A15",
+          "status": "not activated"
+        },
+        {
+          "name": "Managed implementation",
+          "cost": "Optional service fee; quote required",
+          "provider": "AXIS OMNI services",
+          "purpose": "Setup, migration, customization and support",
+          "agent": "P1",
+          "status": "not activated"
+        }
+      ],
+      "rules": [
+        "Separate platform license, optional services, and provider charges.",
+        "No fabricated prices, affiliate agreements or connectivity.",
+        "No purchase, subscription, spending or external action without explicit approval.",
+        "Never paywall use of a third-party AI plan contrary to provider terms."
+      ]
+    },
+    "release_readiness": [
+      {
+        "name": "Core agent workspace",
+        "status": "Implemented preview",
+        "requirement": "27 registered roles; local conversations and preferences"
+      },
+      {
+        "name": "Model connection",
+        "status": "Unverified prototype",
+        "requirement": "Successful desktop authentication and live inference required"
+      },
+      {
+        "name": "Project orchestration",
+        "status": "Partial",
+        "requirement": "Six-step textual handoff; full recursive execution not yet implemented"
+      },
+      {
+        "name": "Customer validation",
+        "status": "Partial",
+        "requirement": "65/100 import gate; automated panel and desktop enforcement pending"
+      },
+      {
+        "name": "CRM, finance and fulfillment",
+        "status": "Not connected",
+        "requirement": "Persistent records, authorized connectors and reconciliation required"
+      },
+      {
+        "name": "Security and commercial access",
+        "status": "Not ready",
+        "requirement": "Tenant isolation, permissions, billing, secret storage, backups and security tests required"
+      },
+      {
+        "name": "External actions",
+        "status": "Not connected",
+        "requirement": "Tool adapters, approval enforcement, audit receipts and rollback required"
+      },
+      {
+        "name": "Commercial release",
+        "status": "Not ready",
+        "requirement": "End-to-end tests, real customer pilot, documented support and operating costs required"
+      }
+    ],
+    "release_gate": "Require verified live tests, access isolation, approval enforcement, backup restore, real customer evidence and operating documentation before commercial release."
   }
 }
