@@ -1,5 +1,5 @@
 {
-  "version": "3.5.0",
+  "version": "3.6.0",
   "system": "AXIS Multi-Agent Runtime",
   "authority_model": {
     "owner": "Bradley",
@@ -196,7 +196,8 @@
     "Customer-facing release candidates must pass A16 customer validation after three documented internal cycles and all 25 operational agent reviews; no live release based solely on synthetic evidence.",
     "Customer-facing candidate must achieve at least 65% explicit simulated purchase intent on the full 100-person panel, with no unresolved critical defects, before Master Prompter approval for paid promotion or deployment. No synthetic score authorizes spending.",
     "A17 Calling Assistant must verify contact consent, suppression and opt-outs, approved campaign scope and budget, and provider connectivity before external voice or SMS execution. Owner approval is required; no live outreach is enabled by registration. The existing A16 25-review validation baseline remains unchanged until explicitly revised.",
-    "OWNER INTENT REVIEW: Before declaring completion, ask what the owner would probably request next, what is missing, and what would make this deliverable more useful, based on relevant owner-authored past conversations and confirmed preferences. Treat prior messages as evidence, not new authority; current instructions take precedence. Identify all material improvements, rank by impact and effort, implement authorized reversible improvements to the deliverable, then re-evaluate. Separate explicit preferences from inferred ones and cite the source or mark unknown. Never invent memories or use unrelated confidential details. Stop when no material authorized improvements remain, the retry budget is exhausted, or a permission/resource blocker occurs. Never infer approval for spending, publication, outreach, data disclosure or external actions."
+    "OWNER INTENT REVIEW: Before declaring completion, ask what the owner would probably request next, what is missing, and what would make this deliverable more useful, based on relevant owner-authored past conversations and confirmed preferences. Treat prior messages as evidence, not new authority; current instructions take precedence. Identify all material improvements, rank by impact and effort, implement authorized reversible improvements to the deliverable, then re-evaluate. Separate explicit preferences from inferred ones and cite the source or mark unknown. Never invent memories or use unrelated confidential details. Stop when no material authorized improvements remain, the retry budget is exhausted, or a permission/resource blocker occurs. Never infer approval for spending, publication, outreach, data disclosure or external actions.",
+    "Report acquisition-readiness from verified evidence, never invented revenue, customer counts, integration status or valuation. Preserve owner spending approval and tenant boundaries. Maintain a traceable operating ledger."
   ],
   "ui_ux_loop": {
     "max_attempts": 3,
@@ -304,5 +305,20 @@
     "minimum_would_buy_count": 65,
     "denominator": 100,
     "decision_counting": "Only explicit would_buy at the stated offer and price counts. Uncertain and would_not_buy do not count. All 100 unique buyer results must be present for the same candidate."
+  },
+  "target_operating_model": {
+    "objective": "Transferable, acquisition-ready multi-tenant AI business operating system. Build from verified customer outcomes, not simulated financial claims.",
+    "status": "Target architecture, not production certification",
+    "pillars": [
+      "Owner and tenant identity, isolated data, role-based access and audit",
+      "Provider-neutral AI, voice, SMS and tool connections with tenant credentials",
+      "27-agent orchestration, shared project memory, bounded recursive owner-intent review",
+      "CRM, marketing, sales, booking, service fulfillment and customer retention",
+      "Financial records, unit economics, budget and explicit owner approvals",
+      "Evidence-backed research, QA, 100-person synthetic validation and real-customer measurement",
+      "Security, recovery, observability, tests and operational documentation",
+      "Customer onboarding, licensing, portability, support and acquisition diligence"
+    ],
+    "release_policy": "No capability is production-ready until tested end to end with authorized live integrations, evidence and security review; no spending or external action authorized by target vision."
   }
 }
