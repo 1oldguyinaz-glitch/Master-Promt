@@ -52,3 +52,7 @@ After updating the repository and starting the desktop server, sign in, connect 
 ## Local operating ledger and target readiness (v3.6)
 
 The desktop Readiness tab separates implemented capabilities from production blockers. CRM, Finances, Fulfillment and Approvals now accept manual SQLite records and audited status changes. Finance amounts are USD; expenses are negative. Approval records require an exact action and budget, plus explicit owner confirmation for an internal approval decision. They do not dispatch actions, release funds, bypass the A16 gate, or establish permission in an external provider. Do not enter credentials in records. The public preview does not access this ledger. Existing model and voice/SMS connections, external sync, customer accounts, security review, backups, commercial deployment, revenue verification and acquisition diligence are not established by this change. The project pilot now has six model steps including owner-intent review, revision and re-verification.
+
+## Paid · Upgrade your life & business (v3.7)
+
+The paid sidebar catalog contains 15 optional integration project briefs, with lead agent, purpose, candidate providers, cost drivers and acceptance requirements. Both interfaces can prepare a new agent assignment. The desktop can additionally create a saved six-step preparation project; it does not activate a provider. Prices are intentionally not represented as verified quotes. Existing owner approval and synthetic validation requirements remain in force. Free alternatives should be evaluated before paying.
