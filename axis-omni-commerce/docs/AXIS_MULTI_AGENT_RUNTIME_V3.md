@@ -1,7 +1,7 @@
-# AXIS Multi-Agent Runtime v3.0.0
+# AXIS Multi-Agent Runtime v3.1.0
 
 ## Purpose
-Turn the existing 19-role Master Prompt architecture into an explicit operating system with routing, validation, evidence states, measurable outcomes, permissions, audit receipts, and named operating personas.
+Turn the existing 20-role Master Prompt architecture into an explicit operating system with routing, validation, evidence states, measurable outcomes, permissions, audit receipts, and named operating personas.
 
 ## Canonical architecture
 
@@ -27,9 +27,10 @@ Turn the existing 19-role Master Prompt architecture into an explicit operating 
 - Agent 11 — Analytics
 - Agent 12 — Capital + Next Loop
 - Agent 13 — Supplier Integration
+- Agent 14 — UI/UX Architect
 
 ## Operating personas
-These do not increase the canonical 19-role count. They are named operating surfaces that route work into the canonical architecture.
+These do not increase the canonical 20-role count. They are named operating surfaces that route work into the canonical architecture.
 
 - **Mira** — operator/dispatcher; translates Bradley's intent into routed work and exposes bottlenecks.
 - **Sentinel** — communications monitor/router for inbox, lead replies, follow-ups, suppression, and escalation.
@@ -118,7 +119,7 @@ BEACON tracks conversion rate and latency between states. Sentinel owns communic
 
 Runtime v3 is behaving correctly when:
 
-- all 19 canonical roles remain intact;
+- all 20 canonical roles remain intact;
 - operating personas route into, rather than replace, canonical roles;
 - each run declares objective, evidence, confidence, next action, and dependencies;
 - VERITY can block invalid actions;
@@ -128,3 +129,7 @@ Runtime v3 is behaving correctly when:
 - failed actions are visible and recoverable;
 - Bradley retains interrupt/override authority;
 - the system never claims an action occurred without a verifiable execution result.
+
+## A14 website design review loop
+
+Audit Agent evidence is collected at OMNI intake; DIRECTOR sets the brief, A14 owns design quality, AXIS implements, VERITY checks evidence, BEACON measures, OMNI decides. The deterministic runner does not independently invoke LLMs or browsers. It requires reviewer and optional revision adapters; absent evidence or an unavailable adapter blocks release. Maximum three review attempts. Run from `axis-omni-commerce`: `python src/ui_ux_loop.py "AXIS Angry Edition" data/ui_ux/angry_edition_initial_evidence.json --output reports/angry_edition_review.json`. Existing CI runs the first-project review as a test; passing the test confirms the expected blocked state, not site acceptance. No autonomous deployment, ad spend, or lead submission.
