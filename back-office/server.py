@@ -4,6 +4,7 @@ import html, json, os, secrets, sqlite3, subprocess, time
 import chatgpt_runtime as chatgpt
 import projects
 import operations
+import sales_command
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from http.cookies import SimpleCookie
@@ -35,6 +36,7 @@ def init():
         c.executescript("CREATE TABLE IF NOT EXISTS threads(id TEXT PRIMARY KEY,agent TEXT,title TEXT,updated INTEGER); CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY,thread TEXT REFERENCES threads(id),role TEXT,content TEXT);")
         projects.init(c)
         operations.init(c)
+        sales_command.init(c)
 def reply(agent, msgs):
     if not MODEL and not chatgpt.status()['connected']: return None
     a=AGENTS[agent]
@@ -92,6 +94,10 @@ class Handler(BaseHTTPRequestHandler):
                     j=json.loads(p.read_text());traffic={"latest":j.get("latest"),"updated_at":j.get("updated_at")}
                 except (OSError,ValueError): pass
             return self.send({"agents":AGENTS,"threads":threads,"owner":OWNER,"model":chatgpt.status()["model"] or MODEL,"chatgpt":chatgpt.status(),"csrf":CSRF,"traffic":traffic})
+        if self.path=="/api/sales-command":
+            with db() as c: return self.send(sales_command.data(c))
+        if self.path=="/sales-command":
+            return self.send((Path(__file__).parent/"sales-command.html").read_text(encoding="utf-8"),mime="text/html")
         if self.path=="/api/operations/summary":
             with db() as c: return self.send(operations.summary(c))
         if self.path.startswith("/api/operations/list/"):
@@ -139,6 +145,12 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=="/api/chatgpt/model":
             try: chatgpt.select_model(d.get("model")); return self.send({"ok":True})
             except Exception: return self.send({"error":"Model unavailable"},400)
+        if self.path in ("/api/sales-command/lead","/api/sales-command/event","/api/sales-command/import"):
+            try:
+                action={"/api/sales-command/lead":sales_command.lead,"/api/sales-command/event":sales_command.event,"/api/sales-command/import":sales_command.import_events}[self.path]
+                with db() as c: result=action(c,d)
+                return self.send(result)
+            except (ValueError,sqlite3.IntegrityError) as e: return self.send({"error":str(e)},400)
         if self.path in ("/api/operations/create","/api/operations/transition"):
             try:
                 with db() as c:
