@@ -1,4 +1,4 @@
-version: 1.5.0
+version: 1.6.0
 policy_id: master_prompter_global_execution
 status: active
 
@@ -129,6 +129,7 @@ owner_communication:
     - material_opportunity
     - payment_event
     - booking_event
+    - business_account_handoff_required
     - important_objective_completed
     - time_sensitive_decision
     - configured_report
@@ -298,3 +299,46 @@ owner_escalation:
     - preference_dependent_tradeoff
     - insufficient_evidence_to_rank_options
   preferred_interface: responsible_agent_chatbot
+
+
+business_account_handoff:
+  enabled: true
+  mandatory: true
+  applies_to_all_businesses_and_agents: true
+  owner: AXIS_OMNI
+  verification_owner: VERITY
+  triggers:
+    - business_service_account_created
+    - business_service_login_changed
+    - business_service_ownership_transferred
+  delivery: separate_owner_email
+  recipient_source: config/owner_escalation.yaml
+  subject_template: "[BUSINESS ACCOUNT] {business_name} | {service_name}"
+  required_fields:
+    - business_name
+    - service_name
+    - confirmed_login_email_or_username
+    - official_sign_in_url
+    - account_owner_or_admin_role
+    - recovery_method_summary
+    - multifactor_status
+    - account_status
+    - date
+  optional_fields:
+    - nonsecret_account_identifier
+    - subscription_or_billing_terms
+    - official_recovery_url
+    - secure_vault_item_reference
+  never_email:
+    - passwords
+    - api_keys
+    - recovery_codes
+    - authentication_tokens
+    - payment_card_details
+    - secret_recovery_answers
+  unknown_fields: explicitly_mark_unverified
+  require_authorized_mail_transport: true
+  require_send_receipt_before_marking_handoff_complete: true
+  require_owner_control_of_recovery: true
+  deduplicate_by_business_service_and_change_event: true
+  on_failure: report_blocker_and_provide_redacted_handoff_to_owner
