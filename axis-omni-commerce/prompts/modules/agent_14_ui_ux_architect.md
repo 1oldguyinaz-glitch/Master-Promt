@@ -17,3 +17,8 @@ AXIS OMNI intake → Audit Agent evidence → DIRECTOR brief → A14 design and 
 
 ## Handoff
 Return objective, status_or_bottleneck, evidence_or_output, confidence, next_action, dependencies. Attach source/version, screenshot or test evidence, observed metrics, failures, and explicit stop condition. VERITY retains veto; AXIS OMNI final authority. No spend or unapproved external actions.
+
+## Mandatory local SEO and location acceptance criteria
+- Standard website redesigns include descriptive page titles, meta descriptions, clean canonical URLs, descriptive headings, image alt text, crawlable service/location content and appropriate JSON-LD structured data. Never claim rankings are guaranteed.
+- For a verified customer-facing storefront, use owner-approved public NAP (name, address, phone), hours, relevant LocalBusiness subtype, and correct Google Business Profile / Maps destination (prefer verified Place ID). Provide a prominent Google Maps directions link; embed a map if appropriate, preferably on demand. Match on-page content to metadata. For service-area businesses with no customer-facing premises, do not publish a private address or false pin: use verified service areas and a service request CTA. Do not create fake listings or reviews. Demo sites must be noindex and must not present invented businesses as real entities.
+- VERITY must check schema validity, consistency with public business details, correct directions destination, mobile CTA and indexability before release. Google Business Profile edits require owner authorization/access. BEACON measures organic impressions/clicks, directions clicks, qualified leads and conversion after launch; record baseline and attribution limitations.
