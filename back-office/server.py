@@ -3,6 +3,7 @@
 import html, json, os, secrets, sqlite3, subprocess, time
 import chatgpt_runtime as chatgpt
 import projects
+import operations
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from http.cookies import SimpleCookie
@@ -33,6 +34,7 @@ def init():
     with db() as c:
         c.executescript("CREATE TABLE IF NOT EXISTS threads(id TEXT PRIMARY KEY,agent TEXT,title TEXT,updated INTEGER); CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY,thread TEXT REFERENCES threads(id),role TEXT,content TEXT);")
         projects.init(c)
+        operations.init(c)
 def reply(agent, msgs):
     if not MODEL and not chatgpt.status()['connected']: return None
     a=AGENTS[agent]
@@ -90,6 +92,12 @@ class Handler(BaseHTTPRequestHandler):
                     j=json.loads(p.read_text());traffic={"latest":j.get("latest"),"updated_at":j.get("updated_at")}
                 except (OSError,ValueError): pass
             return self.send({"agents":AGENTS,"threads":threads,"owner":OWNER,"model":chatgpt.status()["model"] or MODEL,"chatgpt":chatgpt.status(),"csrf":CSRF,"traffic":traffic})
+        if self.path=="/api/operations/summary":
+            with db() as c: return self.send(operations.summary(c))
+        if self.path.startswith("/api/operations/list/"):
+            try:
+                with db() as c: return self.send(operations.list_records(c,self.path.split("/")[-1]))
+            except ValueError as e: return self.send({"error":str(e)},400)
         if self.path=="/api/projects":
             with db() as c: return self.send(projects.list_projects(c))
         if self.path.startswith("/api/project/"):
@@ -131,6 +139,12 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=="/api/chatgpt/model":
             try: chatgpt.select_model(d.get("model")); return self.send({"ok":True})
             except Exception: return self.send({"error":"Model unavailable"},400)
+        if self.path in ("/api/operations/create","/api/operations/transition"):
+            try:
+                with db() as c:
+                    result=operations.create(c,d) if self.path.endswith("/create") else operations.transition(c,d)
+                return self.send(result)
+            except ValueError as e: return self.send({"error":str(e)},400)
         if self.path=="/api/project/new":
             try:
                 with db() as c: return self.send({"id":projects.create(c,d.get("objective"))})
