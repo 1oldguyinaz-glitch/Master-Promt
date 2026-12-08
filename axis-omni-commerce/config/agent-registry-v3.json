@@ -120,6 +120,12 @@
       "name": "UI/UX Architect",
       "function": "visual design, responsive UI, accessible interactions, photo asset quality, customer journeys and browser evidence",
       "prompt_path": "prompts/modules/agent_14_ui_ux_architect.md"
+    },
+    {
+      "id": "A15",
+      "name": "Research Lab Intelligence",
+      "function": "Shared evidence-backed trend and opportunity research, ranking, clickable sources, action briefs, research feedback and re-evaluation",
+      "workspace": "docs/research-lab.html"
     }
   ],
   "operating_personas": {
