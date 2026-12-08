@@ -1,35 +1,126 @@
 {
-  "version": "3.0.0",
+  "version": "3.1.0",
   "system": "AXIS Multi-Agent Runtime",
   "authority_model": {
     "owner": "Bradley",
     "final_orchestrator": "AXIS OMNI",
     "validation_veto": "VERITY",
-    "mandatory_execution_chain": ["AXIS", "VERITY", "BEACON", "AXIS OMNI"],
-    "creative_chain": ["AXIS", "VERITY", "DIRECTOR", "VERITY", "AXIS", "BEACON", "AXIS OMNI"]
+    "mandatory_execution_chain": [
+      "AXIS",
+      "VERITY",
+      "BEACON",
+      "AXIS OMNI"
+    ],
+    "creative_chain": [
+      "AXIS",
+      "VERITY",
+      "DIRECTOR",
+      "VERITY",
+      "AXIS",
+      "BEACON",
+      "AXIS OMNI"
+    ],
+    "ui_ux_chain": [
+      "AXIS OMNI",
+      "Audit Agent",
+      "DIRECTOR",
+      "A14",
+      "AXIS",
+      "VERITY",
+      "BEACON",
+      "AXIS OMNI"
+    ]
   },
   "primary_roles": [
-    {"id":"P0","name":"AXIS OMNI","function":"orchestration, routing, state, approvals, stop conditions, final decision"},
-    {"id":"P1","name":"AXIS","function":"execution, implementation, integrations, deployment, rollback"},
-    {"id":"P2","name":"VERITY","function":"validation, compliance, evidence checks, veto"},
-    {"id":"P3","name":"DIRECTOR","function":"creative strategy, offer, messaging, content direction"},
-    {"id":"P4","name":"BEACON","function":"analytics, experiments, scorecards, outcome measurement, next move"}
+    {
+      "id": "P0",
+      "name": "AXIS OMNI",
+      "function": "orchestration, routing, state, approvals, stop conditions, final decision"
+    },
+    {
+      "id": "P1",
+      "name": "AXIS",
+      "function": "execution, implementation, integrations, deployment, rollback"
+    },
+    {
+      "id": "P2",
+      "name": "VERITY",
+      "function": "validation, compliance, evidence checks, veto"
+    },
+    {
+      "id": "P3",
+      "name": "DIRECTOR",
+      "function": "creative strategy, offer, messaging, content direction"
+    },
+    {
+      "id": "P4",
+      "name": "BEACON",
+      "function": "analytics, experiments, scorecards, outcome measurement, next move"
+    }
   ],
   "specialists": [
-    {"id":"A00","name":"Orchestrator"},
-    {"id":"A01","name":"Catalog Selector"},
-    {"id":"A02","name":"Market Validation"},
-    {"id":"A03","name":"Platform Router"},
-    {"id":"A04","name":"Compliance Gate"},
-    {"id":"A05","name":"Unit Economics"},
-    {"id":"A06","name":"Offer Architect"},
-    {"id":"A07","name":"Listing + Creative"},
-    {"id":"A08","name":"API Deployment"},
-    {"id":"A09","name":"Growth Experiments"},
-    {"id":"A10","name":"Commerce Ops"},
-    {"id":"A11","name":"Analytics"},
-    {"id":"A12","name":"Capital + Next Loop"},
-    {"id":"A13","name":"Supplier Integration"}
+    {
+      "id": "A00",
+      "name": "Orchestrator"
+    },
+    {
+      "id": "A01",
+      "name": "Catalog Selector"
+    },
+    {
+      "id": "A02",
+      "name": "Market Validation"
+    },
+    {
+      "id": "A03",
+      "name": "Platform Router"
+    },
+    {
+      "id": "A04",
+      "name": "Compliance Gate"
+    },
+    {
+      "id": "A05",
+      "name": "Unit Economics"
+    },
+    {
+      "id": "A06",
+      "name": "Offer Architect"
+    },
+    {
+      "id": "A07",
+      "name": "Listing + Creative"
+    },
+    {
+      "id": "A08",
+      "name": "API Deployment"
+    },
+    {
+      "id": "A09",
+      "name": "Growth Experiments"
+    },
+    {
+      "id": "A10",
+      "name": "Commerce Ops"
+    },
+    {
+      "id": "A11",
+      "name": "Analytics"
+    },
+    {
+      "id": "A12",
+      "name": "Capital + Next Loop"
+    },
+    {
+      "id": "A13",
+      "name": "Supplier Integration"
+    },
+    {
+      "id": "A14",
+      "name": "UI/UX Architect",
+      "function": "visual design, responsive UI, accessible interactions, photo asset quality, customer journeys and browser evidence",
+      "prompt_path": "prompts/modules/agent_14_ui_ux_architect.md"
+    }
   ],
   "operating_personas": {
     "Mira": "human-facing operator and dispatcher; converts owner intent into routed work and surfaces bottlenecks",
@@ -38,13 +129,37 @@
     "Audit Agent": "diagnostic layer for websites, funnels, offers and business-system gaps"
   },
   "run_contract": {
-    "required_report_fields": ["objective", "status_or_bottleneck", "evidence_or_output", "confidence", "next_action", "dependencies"],
-    "evidence_states": ["verified", "inferred", "assumption", "unknown"],
-    "permission_states": ["AUTO", "REVIEW", "HUMAN_ONLY"],
+    "required_report_fields": [
+      "objective",
+      "status_or_bottleneck",
+      "evidence_or_output",
+      "confidence",
+      "next_action",
+      "dependencies"
+    ],
+    "evidence_states": [
+      "verified",
+      "inferred",
+      "assumption",
+      "unknown"
+    ],
+    "permission_states": [
+      "AUTO",
+      "REVIEW",
+      "HUMAN_ONLY"
+    ],
     "default_external_side_effect_permission": "REVIEW",
     "irreversible_or_high_risk_permission": "HUMAN_ONLY"
   },
-  "learning_loop": ["event", "action", "outcome", "metric", "learning", "confidence", "versioned_change"],
+  "learning_loop": [
+    "event",
+    "action",
+    "outcome",
+    "metric",
+    "learning",
+    "confidence",
+    "versioned_change"
+  ],
   "execution_rules": [
     "Route every task through AXIS OMNI before specialist execution.",
     "Do not present assumptions as evidence.",
@@ -53,5 +168,25 @@
     "Every external action must produce an audit receipt containing actor, target, action, timestamp, result, and evidence state.",
     "Failed actions enter retry or dead-letter handling rather than silently disappearing.",
     "Owner can interrupt, override, pause, or kill any run at any time."
-  ]
+  ],
+  "ui_ux_loop": {
+    "max_attempts": 3,
+    "fail_action": "revise_failed_criteria",
+    "missing_evidence_action": "owner_review",
+    "external_action_permission": "REVIEW",
+    "first_project": "AXIS Angry Edition",
+    "required_evidence": [
+      "before_after_screenshots",
+      "photo_assets",
+      "responsive_browser_checks",
+      "functional_interactions",
+      "offer_and_scope",
+      "accessibility_checks"
+    ],
+    "metrics": [
+      "audit_submission_rate",
+      "redesign_click_through",
+      "mobile_task_completion"
+    ]
+  }
 }
