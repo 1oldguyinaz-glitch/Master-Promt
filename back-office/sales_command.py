@@ -2,7 +2,7 @@
 import sqlite3, uuid, re
 from datetime import datetime, timezone
 
-KINDS = ("email_sent","email_delivered","email_bounced","email_opened","email_clicked","email_replied","opt_out","website_visited","audit_requested","phone_provided","ai_call_consent","call_attempted","call_connected","appointment_booked","sale_closed","payment_received","refund","subscription_started","subscription_ended","expense")
+KINDS = ("email_sent","email_delivered","email_bounced","email_opened","email_clicked","email_replied","opt_out","website_visited","audit_requested","lead_interested","phone_provided","ai_call_consent","call_attempted","call_connected","appointment_booked","checkout_started","checkout_abandoned","sale_closed","call_sale_closed","upgrade_purchased","enterprise_purchased","payment_received","refund","subscription_started","subscription_ended","expense")
 MONEY = {"payment_received","refund","subscription_started","expense"}
 SOURCES = {"manual","gmail","email_provider","website","retell","calendar","stripe","accounting"}
 def init(c):
