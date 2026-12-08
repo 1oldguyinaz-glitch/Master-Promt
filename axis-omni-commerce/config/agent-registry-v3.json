@@ -188,5 +188,35 @@
       "redesign_click_through",
       "mobile_task_completion"
     ]
+  },
+  "continuous_improvement": {
+    "stages": [
+      "Research",
+      "Regenerate",
+      "Re-evaluate",
+      "Analyze",
+      "Readjust",
+      "Execute & verify",
+      "Repeat"
+    ],
+    "required": true,
+    "applies_to": "Every agent assignment, subject to existing authority, approvals, retry budgets and safety gates.",
+    "record_each_cycle": [
+      "objective",
+      "source evidence",
+      "candidate revision",
+      "evaluation criteria",
+      "analysis and metrics",
+      "adjustment",
+      "execution receipt or blocker",
+      "next action"
+    ],
+    "stop_conditions": [
+      "Verified acceptance criteria met",
+      "Owner pause or cancellation",
+      "Approval, resource, safety, or evidence blocker",
+      "Retry budget exhausted: escalate to owner"
+    ],
+    "automation_status": "Protocol only; execution requires a connected runtime. Browser dashboard tracks stages manually."
   }
 }
