@@ -56,3 +56,18 @@ The desktop Readiness tab separates implemented capabilities from production blo
 ## Paid · Upgrade your life & business (v3.7)
 
 The paid sidebar catalog contains 15 optional integration project briefs, with lead agent, purpose, candidate providers, cost drivers and acceptance requirements. Both interfaces can prepare a new agent assignment. The desktop can additionally create a saved six-step preparation project; it does not activate a provider. Prices are intentionally not represented as verified quotes. Existing owner approval and synthetic validation requirements remain in force. Free alternatives should be evaluated before paying.
+
+
+## Sales Command Center
+
+Update the repository, restart the local server and choose **Sales Command Center** under Business management. The owner-only SQLite ledger is separate from the existing manual CRM/finance ledger; existing leads are not migrated automatically. The browser preview at docs/sales-command.html is synthetic only.
+
+Owner mode supports lead entry, case-insensitive email deduplication, append-only event history, acquisition campaign filters, manual cash/refunds/expenses, subscription start/end events, checkout and call outcomes, and normalized JSON event imports. Use a stable provider event ID per event (not per lead); re-importing the same provider event does not add another record. For recurring subscriptions, enter the monthly equivalent and a stable subscription ID; later start/update or end events replace the recorded active MRR. Import source labels are owner-attested and not verified provider connections. Explicit positive interest is separate from general email replies. Phone consent must be verified against actual evidence and scope; a phone number alone is not consent. The dashboard never sends emails, calls leads, books appointments or charges cards.
+
+Example normalized event:
+
+```json
+[{"email":"example@example.com","campaign":"December pilot","source":"gmail","external_id":"message-123-sent","kind":"email_sent","amount_cents":0}]
+```
+
+Use up to 250 records per import. Cash metrics are all-time recorded cash, not accrual profit or guaranteed revenue. No automated provider sync, hosted owner access, consent verification, automatic CRM migration or full P&L is included. Test on desktop before real data entry. Keep all customer data and credentials outside GitHub.
