@@ -45,3 +45,12 @@ class UIUXLoopTests(unittest.TestCase):
         result = run_loop("test-limit", lambda *_: review("fail"), lambda _: True)
         self.assertEqual(result["status_or_bottleneck"], "blocked_attempt_limit")
         self.assertEqual(len(result["evidence_or_output"]), 3)
+
+    def test_angry_edition_first_review(self):
+        import json
+        root = Path(__file__).resolve().parents[1]
+        evidence = json.loads((root / "data/ui_ux/angry_edition_initial_evidence.json").read_text())
+        result = run_loop("AXIS Angry Edition", lambda *_: evidence)
+        self.assertEqual(result["status_or_bottleneck"], "blocked_missing_evidence")
+        self.assertIn("before_after_screenshots", result["evidence_or_output"][0]["failed"])
+        print("A14 first project review:", json.dumps(result))
