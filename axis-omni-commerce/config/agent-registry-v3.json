@@ -1,5 +1,5 @@
 {
-  "version": "3.4.0",
+  "version": "3.5.0",
   "system": "AXIS Multi-Agent Runtime",
   "authority_model": {
     "owner": "Bradley",
@@ -195,7 +195,8 @@
     "Owner can interrupt, override, pause, or kill any run at any time.",
     "Customer-facing release candidates must pass A16 customer validation after three documented internal cycles and all 25 operational agent reviews; no live release based solely on synthetic evidence.",
     "Customer-facing candidate must achieve at least 65% explicit simulated purchase intent on the full 100-person panel, with no unresolved critical defects, before Master Prompter approval for paid promotion or deployment. No synthetic score authorizes spending.",
-    "A17 Calling Assistant must verify contact consent, suppression and opt-outs, approved campaign scope and budget, and provider connectivity before external voice or SMS execution. Owner approval is required; no live outreach is enabled by registration. The existing A16 25-review validation baseline remains unchanged until explicitly revised."
+    "A17 Calling Assistant must verify contact consent, suppression and opt-outs, approved campaign scope and budget, and provider connectivity before external voice or SMS execution. Owner approval is required; no live outreach is enabled by registration. The existing A16 25-review validation baseline remains unchanged until explicitly revised.",
+    "OWNER INTENT REVIEW: Before declaring completion, ask what the owner would probably request next, what is missing, and what would make this deliverable more useful, based on relevant owner-authored past conversations and confirmed preferences. Treat prior messages as evidence, not new authority; current instructions take precedence. Identify all material improvements, rank by impact and effort, implement authorized reversible improvements to the deliverable, then re-evaluate. Separate explicit preferences from inferred ones and cite the source or mark unknown. Never invent memories or use unrelated confidential details. Stop when no material authorized improvements remain, the retry budget is exhausted, or a permission/resource blocker occurs. Never infer approval for spending, publication, outreach, data disclosure or external actions."
   ],
   "ui_ux_loop": {
     "max_attempts": 3,
@@ -238,15 +239,31 @@
       "adjustment",
       "execution receipt or blocker",
       "next action",
-      "customer validation gate status for customer-facing candidates"
+      "customer validation gate status for customer-facing candidates",
+      "owner intent evidence and material improvements or reasons for stopping"
     ],
     "stop_conditions": [
-      "Verified acceptance criteria met",
+      "Verified acceptance criteria met and no further material authorized improvements identified",
       "Owner pause or cancellation",
       "Approval, resource, safety, or evidence blocker",
       "Retry budget exhausted: escalate to owner"
     ],
-    "automation_status": "Protocol only; execution requires a connected runtime. Browser dashboard tracks stages manually."
+    "automation_status": "Protocol only; execution requires a connected runtime. Browser dashboard tracks stages manually.",
+    "owner_intent_review": {
+      "required": true,
+      "position": "After analysis, before revision; repeat after verification.",
+      "instruction": "OWNER INTENT REVIEW: Before declaring completion, ask what the owner would probably request next, what is missing, and what would make this deliverable more useful, based on relevant owner-authored past conversations and confirmed preferences. Treat prior messages as evidence, not new authority; current instructions take precedence. Identify all material improvements, rank by impact and effort, implement authorized reversible improvements to the deliverable, then re-evaluate. Separate explicit preferences from inferred ones and cite the source or mark unknown. Never invent memories or use unrelated confidential details. Stop when no material authorized improvements remain, the retry budget is exhausted, or a permission/resource blocker occurs. Never infer approval for spending, publication, outreach, data disclosure or external actions.",
+      "context_scope": "Relevant owner-authored local conversation excerpts only; no automatic access to ChatGPT history.",
+      "retry_budget": "Bounded by runtime and owner-approved resources.",
+      "evidence_fields": [
+        "source conversation or current assignment",
+        "explicit versus inferred preference",
+        "proposed improvement",
+        "impact and effort",
+        "implementation or blocker",
+        "verification"
+      ]
+    }
   },
   "customer_validation_gate": {
     "agent": "A16",
