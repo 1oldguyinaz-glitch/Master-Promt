@@ -15,7 +15,7 @@ Windows: use `py back-office/server.py`. Open http://127.0.0.1:8765 and enter th
 
 Optional model: install and run Ollama locally, pull a model compatible with your hardware, and set the AXIS_OLLAMA_MODEL environment variable to its installed name before starting. Without it, messages are saved as assignments without AI replies. Model replies are advisory only; no external tool execution is connected.
 
-Conversation data is stored under ~/.master-promt-office and never committed. Run the existing traffic collector to populate repository analytics. CRM, finance, integrations and fulfillment tabs are placeholders. File uploads, autonomous execution, remote access and multi-user login are not implemented in v1.
+Conversation data is stored under ~/.master-promt-office and never committed. Run the existing traffic collector to populate repository analytics. CRM, finance and fulfillment support manual local records; live integrations remain disconnected. File uploads, autonomous execution, remote access and multi-user login are not implemented in v1.
 
 This is an initial implementation, not a production hosted authentication system.
 
@@ -48,3 +48,7 @@ Open the assigned HTTPS onrender.com URL on your phone. Sign in as 1oldguyinaz-g
 ## Local project proof of concept
 
 After updating the repository and starting the desktop server, sign in, connect a model, and open Projects. Create a non-sensitive business objective and choose Run remaining project steps. Research Lab (A15), AXIS (P1), and VERITY (P2) run in sequence; each receives earlier saved outputs. A failed call does not advance the step, and previously saved results survive restarts. This is a three-agent model-output pilot, not live external research, tool execution, customer simulation, or a full 26-agent loop. Review the results manually. No cloud hosting is needed.
+
+## Local operating ledger and target readiness (v3.6)
+
+The desktop Readiness tab separates implemented capabilities from production blockers. CRM, Finances, Fulfillment and Approvals now accept manual SQLite records and audited status changes. Finance amounts are USD; expenses are negative. Approval records require an exact action and budget, plus explicit owner confirmation for an internal approval decision. They do not dispatch actions, release funds, bypass the A16 gate, or establish permission in an external provider. Do not enter credentials in records. The public preview does not access this ledger. Existing model and voice/SMS connections, external sync, customer accounts, security review, backups, commercial deployment, revenue verification and acquisition diligence are not established by this change. The project pilot now has six model steps including owner-intent review, revision and re-verification.
