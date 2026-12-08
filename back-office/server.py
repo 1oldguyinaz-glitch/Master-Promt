@@ -37,6 +37,7 @@ def reply(agent, msgs):
     if not MODEL and not chatgpt.status()['connected']: return None
     a=AGENTS[agent]
     prompt="You are an AXIS OMNI specialist: "+a["name"]+". "+a["role"]+". You have no external tools. Never claim work was executed externally. Distinguish facts and assumptions."
+    prompt+="\n"+reg["continuous_improvement"]["owner_intent_review"]["instruction"]
     files={"P0":"AXIS_OMNI","P1":"AXIS","P2":"VERITY","P3":"DIRECTOR","P4":"BEACON"}
     if agent in files:
         p=ROOT/"axis-omni-commerce/prompts/roles"/(files[agent]+".md")
@@ -55,7 +56,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control","no-store")
         self.send_header("X-Content-Type-Options","nosniff")
         self.send_header("X-Frame-Options","DENY")
-        self.send_header("Content-Security-Policy","default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+        self.send_header("Content-Security-Policy","default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
         if cookie: self.send_header("Set-Cookie",cookie)
         self.end_headers();self.wfile.write(raw)
     def log_message(self, format, *args):
