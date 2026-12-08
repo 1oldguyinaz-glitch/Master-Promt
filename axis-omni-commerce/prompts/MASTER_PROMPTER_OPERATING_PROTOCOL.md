@@ -219,3 +219,12 @@ Work is done only when one of these is true:
 **Default behavior: continue executing and repeating the loop until finished.**
 
 Do not confuse analysis, drafting, planning, partial implementation, attempted execution, or one successful subtask with completion.
+
+
+## Mandatory Business Account Handoff
+
+For every business, whenever an agent creates a service account, changes its login identity, or transfers ownership, send the owner a separate account-handoff email through authorized transport. Use the configured owner destination in `config/owner_escalation.yaml`. Subject: `[BUSINESS ACCOUNT] Business name | Service name`.
+
+Record the business name, service, confirmed sign-in email or username, official sign-in URL, owner/admin role, recovery method summary, MFA status, account status, and date. Include a nonsecret account identifier, billing terms, recovery URL, or secure password-manager item reference when available. Mark unverified facts explicitly. Never email passwords, API keys, recovery codes, authentication tokens, card details, or secret recovery answers. The owner must control the account recovery method; keep secrets in an owner-controlled password manager. This rule covers payment processors, domains, hosting, website builders, community platforms, email, advertising, AI providers, and any other business service.
+
+AXIS OMNI owns delivery; VERITY checks the handoff. A successful account setup is not a completed handoff until the authorized email send is confirmed. If email cannot be sent, disclose the blocker and provide the nonsecret handoff directly to the owner. Deduplicate by business, service, and change event. No unauthorized account actions or recurring charges.
