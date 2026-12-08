@@ -1,5 +1,5 @@
 {
-  "version": "3.1.0",
+  "version": "3.2.0",
   "system": "AXIS Multi-Agent Runtime",
   "authority_model": {
     "owner": "Bradley",
@@ -126,6 +126,12 @@
       "name": "Research Lab Intelligence",
       "function": "Shared evidence-backed trend and opportunity research, ranking, clickable sources, action briefs, research feedback and re-evaluation",
       "workspace": "docs/research-lab.html"
+    },
+    {
+      "id": "A16",
+      "name": "Customer Simulation Lab",
+      "function": "Final independent synthetic buyer validation after three documented improvement cycles and approval of all 25 operational agents; evaluate 100 fictional buyer profiles; never claim synthetic intent is actual conversion.",
+      "workspace": "docs/customer-simulation.html"
     }
   ],
   "operating_personas": {
@@ -173,7 +179,8 @@
     "BEACON must attach measurable success criteria to growth and funnel actions.",
     "Every external action must produce an audit receipt containing actor, target, action, timestamp, result, and evidence state.",
     "Failed actions enter retry or dead-letter handling rather than silently disappearing.",
-    "Owner can interrupt, override, pause, or kill any run at any time."
+    "Owner can interrupt, override, pause, or kill any run at any time.",
+    "Customer-facing release candidates must pass A16 customer validation after three documented internal cycles and all 25 operational agent reviews; no live release based solely on synthetic evidence."
   ],
   "ui_ux_loop": {
     "max_attempts": 3,
@@ -215,7 +222,8 @@
       "analysis and metrics",
       "adjustment",
       "execution receipt or blocker",
-      "next action"
+      "next action",
+      "customer validation gate status for customer-facing candidates"
     ],
     "stop_conditions": [
       "Verified acceptance criteria met",
@@ -224,5 +232,39 @@
       "Retry budget exhausted: escalate to owner"
     ],
     "automation_status": "Protocol only; execution requires a connected runtime. Browser dashboard tracks stages manually."
+  },
+  "customer_validation_gate": {
+    "agent": "A16",
+    "position": "After three verified internal cycles on the same candidate, before authorized real-customer pilot",
+    "required_internal_cycles": 3,
+    "operational_agent_reviews": 25,
+    "synthetic_buyers": 100,
+    "persona_attributes": [
+      "life_context",
+      "daily_routine",
+      "financial_context",
+      "decision_style",
+      "motivation",
+      "main_objection",
+      "shopping_context"
+    ],
+    "required_evidence": [
+      "candidate version",
+      "three cycle receipts",
+      "25 agent review records",
+      "predefined acceptance criteria",
+      "100 distinct persona results",
+      "observed versus hypothetical evidence labels",
+      "VERITY verdict",
+      "BEACON metric assessment"
+    ],
+    "failure_action": "Return to improvement loop, revise, and revalidate the changed candidate; owner review if retry budget exhausted",
+    "pass_action": "Eligible for owner-approved real-customer pilot, not automatic public launch",
+    "prohibitions": [
+      "No live payments, orders, submissions or real customer impersonation",
+      "No claims of actual conversion based on synthetic intent",
+      "No external action without existing authorization"
+    ],
+    "status": "Manual prompt preparation and policy only; automated browser execution and enforcement not connected"
   }
 }
