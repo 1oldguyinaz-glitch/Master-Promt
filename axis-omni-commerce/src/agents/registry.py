@@ -19,6 +19,7 @@ DEFAULT_AGENTS: tuple[AgentSpec, ...] = (
     AgentSpec("VERITY", "validation", "prompts/roles/VERITY.md", can_veto=True),
     AgentSpec("DIRECTOR", "creative", "prompts/roles/DIRECTOR.md"),
     AgentSpec("BEACON", "intelligence", "prompts/roles/BEACON.md"),
+    AgentSpec("A14", "ui_ux_architect", "prompts/modules/agent_14_ui_ux_architect.md"),
 )
 
 
