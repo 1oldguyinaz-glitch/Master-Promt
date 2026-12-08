@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Local owner-only conversation workspace. No public hosting."""
 import html, json, os, secrets, sqlite3, subprocess, time
+import chatgpt_runtime as chatgpt
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from http.cookies import SimpleCookie
@@ -31,13 +32,15 @@ def init():
     with db() as c:
         c.executescript("CREATE TABLE IF NOT EXISTS threads(id TEXT PRIMARY KEY,agent TEXT,title TEXT,updated INTEGER); CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY,thread TEXT REFERENCES threads(id),role TEXT,content TEXT);")
 def reply(agent, msgs):
-    if not MODEL: return None
+    if not MODEL and not chatgpt.status()['connected']: return None
     a=AGENTS[agent]
     prompt="You are an AXIS OMNI specialist: "+a["name"]+". "+a["role"]+". You have no external tools. Never claim work was executed externally. Distinguish facts and assumptions."
     files={"P0":"AXIS_OMNI","P1":"AXIS","P2":"VERITY","P3":"DIRECTOR","P4":"BEACON"}
     if agent in files:
         p=ROOT/"axis-omni-commerce/prompts/roles"/(files[agent]+".md")
         if p.exists(): prompt+="\n"+p.read_text(encoding="utf-8")[:24000]
+    if chatgpt.status()["connected"]:
+        return chatgpt.reply(prompt,msgs[-24:])
     payload={"model":MODEL,"stream":False,"messages":[{"role":"system","content":prompt}]+msgs[-24:]}
     with urlopen(Request("http://127.0.0.1:11434/api/chat",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json"}),timeout=120) as r:
         return json.load(r)["message"]["content"][:60000]
@@ -53,6 +56,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Security-Policy","default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
         if cookie: self.send_header("Set-Cookie",cookie)
         self.end_headers();self.wfile.write(raw)
+    def log_message(self, format, *args):
+        # Avoid logging OAuth callback codes or any request URLs.
+        pass
     def safe_host(self):
         return self.headers.get("Host")==f"{HOST}:{PORT}"
     def authorized(self):
@@ -64,6 +70,13 @@ class Handler(BaseHTTPRequestHandler):
         if not self.safe_host(): return self.send({"error":"Invalid host"},403)
         if self.path=="/":
             return self.send((Path(__file__).parent/"index.html").read_text(encoding="utf-8"),mime="text/html")
+        if self.path.startswith("/auth/callback?"):
+            if not self.authorized(): return self.send("Owner session expired. Return to the back office.",403,mime="text/plain")
+            try:
+                chatgpt.complete(self.path)
+                return self.send('<p>ChatGPT connected. <a href="/">Return to AXIS OMNI</a>.</p>',mime="text/html")
+            except Exception:
+                return self.send('<p>Connection not completed. No new plan access enabled. <a href="/">Return to AXIS OMNI</a>.</p>',400,mime="text/html")
         if not self.authorized(): return self.send({"error":"Sign in required"},401)
         if self.path=="/api/state":
             with db() as c: threads=[dict(x) for x in c.execute("SELECT * FROM threads ORDER BY updated DESC")]
@@ -73,7 +86,7 @@ class Handler(BaseHTTPRequestHandler):
                 try:
                     j=json.loads(p.read_text());traffic={"latest":j.get("latest"),"updated_at":j.get("updated_at")}
                 except (OSError,ValueError): pass
-            return self.send({"agents":AGENTS,"threads":threads,"owner":OWNER,"model":MODEL,"csrf":CSRF,"traffic":traffic})
+            return self.send({"agents":AGENTS,"threads":threads,"owner":OWNER,"model":chatgpt.status()["model"] or MODEL,"chatgpt":chatgpt.status(),"csrf":CSRF,"traffic":traffic})
         if self.path.startswith("/api/thread/"):
             key=self.path.split("/")[-1]
             with db() as c:
@@ -94,11 +107,21 @@ class Handler(BaseHTTPRequestHandler):
             if ATTEMPTS>10: return self.send({"error":"Restart the local server to reset sign-in attempts"},429)
             if d.get("username")!=OWNER or not secrets.compare_digest(str(d.get("code","")),CODE): return self.send({"error":"Incorrect sign-in"},401)
             EXPIRES=time.time()+8*3600;ATTEMPTS=0
-            return self.send({"ok":True},cookie=f"office={TOKEN}; Path=/; HttpOnly; SameSite=Strict")
+            return self.send({"ok":True},cookie=f"office={TOKEN}; Path=/; HttpOnly; SameSite=Lax")
         if not self.authorized() or self.headers.get("X-CSRF")!=CSRF: return self.send({"error":"Not authorized"},403)
         if self.path=="/api/logout":
             EXPIRES=0
+            chatgpt.disconnect()
             return self.send({"ok":True},cookie="office=; Path=/; Max-Age=0; HttpOnly; SameSite=Strict")
+        if self.path=="/api/chatgpt/connect":
+            try: return self.send({"url":chatgpt.start(HOME)})
+            except Exception: return self.send({"error":"Connection setup unavailable. Install PyJWT with crypto support; see README."},400)
+        if self.path=="/api/chatgpt/disconnect":
+            revoked=chatgpt.disconnect()
+            return self.send({"revoked":revoked})
+        if self.path=="/api/chatgpt/model":
+            try: chatgpt.select_model(d.get("model")); return self.send({"ok":True})
+            except Exception: return self.send({"error":"Model unavailable"},400)
         if self.path=="/api/new":
             a=d.get("agent")
             if a not in AGENTS: return self.send({"error":"Unknown agent"},400)
@@ -115,7 +138,7 @@ class Handler(BaseHTTPRequestHandler):
                 c.execute("UPDATE threads SET title=?,updated=? WHERE id=?",((msg[:64] if t["title"]=="New conversation" else t["title"]),int(time.time()),key))
                 messages=[dict(x) for x in c.execute("SELECT role,content FROM messages WHERE thread=? ORDER BY id",(key,))]
             try: result=reply(t["agent"],messages)
-            except Exception: return self.send({"saved":True,"notice":"Assignment saved. Local model unavailable; no reply generated."})
+            except Exception: return self.send({"saved":True,"notice":"Assignment saved. Model request failed; no reply generated."})
             if result:
                 with db() as c: c.execute("INSERT INTO messages(thread,role,content) VALUES(?,?,?)",(key,"assistant",result))
             return self.send({"saved":True,"notice":"" if result else "Assignment saved. Connect a local model to generate responses."})
