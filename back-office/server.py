@@ -2,6 +2,7 @@
 """Local owner-only conversation workspace. No public hosting."""
 import html, json, os, secrets, sqlite3, subprocess, time
 import chatgpt_runtime as chatgpt
+import projects
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from http.cookies import SimpleCookie
@@ -31,6 +32,7 @@ def init():
     HOME.mkdir(mode=0o700,exist_ok=True)
     with db() as c:
         c.executescript("CREATE TABLE IF NOT EXISTS threads(id TEXT PRIMARY KEY,agent TEXT,title TEXT,updated INTEGER); CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY,thread TEXT REFERENCES threads(id),role TEXT,content TEXT);")
+        projects.init(c)
 def reply(agent, msgs):
     if not MODEL and not chatgpt.status()['connected']: return None
     a=AGENTS[agent]
@@ -87,6 +89,12 @@ class Handler(BaseHTTPRequestHandler):
                     j=json.loads(p.read_text());traffic={"latest":j.get("latest"),"updated_at":j.get("updated_at")}
                 except (OSError,ValueError): pass
             return self.send({"agents":AGENTS,"threads":threads,"owner":OWNER,"model":chatgpt.status()["model"] or MODEL,"chatgpt":chatgpt.status(),"csrf":CSRF,"traffic":traffic})
+        if self.path=="/api/projects":
+            with db() as c: return self.send(projects.list_projects(c))
+        if self.path.startswith("/api/project/"):
+            try:
+                with db() as c: return self.send(projects.detail(c,self.path.split("/")[-1]))
+            except ValueError: return self.send({"error":"Unknown project"},404)
         if self.path.startswith("/api/thread/"):
             key=self.path.split("/")[-1]
             with db() as c:
@@ -122,6 +130,17 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=="/api/chatgpt/model":
             try: chatgpt.select_model(d.get("model")); return self.send({"ok":True})
             except Exception: return self.send({"error":"Model unavailable"},400)
+        if self.path=="/api/project/new":
+            try:
+                with db() as c: return self.send({"id":projects.create(c,d.get("objective"))})
+            except ValueError as e: return self.send({"error":str(e)},400)
+        if self.path=="/api/project/advance":
+            if not MODEL and not chatgpt.status()["connected"]:
+                return self.send({"error":"Connect and test a model first."},409)
+            try:
+                with db() as c: return self.send(projects.advance(c,d.get("id"),reply))
+            except ValueError: return self.send({"error":"Unknown project"},404)
+            except Exception: return self.send({"error":"Model request failed; completed steps retained. Retry this step."},502)
         if self.path=="/api/new":
             a=d.get("agent")
             if a not in AGENTS: return self.send({"error":"Unknown agent"},400)
