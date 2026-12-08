@@ -1,5 +1,5 @@
 {
-  "version": "3.6.0",
+  "version": "3.7.0",
   "system": "AXIS Multi-Agent Runtime",
   "authority_model": {
     "owner": "Bradley",
@@ -197,7 +197,8 @@
     "Customer-facing candidate must achieve at least 65% explicit simulated purchase intent on the full 100-person panel, with no unresolved critical defects, before Master Prompter approval for paid promotion or deployment. No synthetic score authorizes spending.",
     "A17 Calling Assistant must verify contact consent, suppression and opt-outs, approved campaign scope and budget, and provider connectivity before external voice or SMS execution. Owner approval is required; no live outreach is enabled by registration. The existing A16 25-review validation baseline remains unchanged until explicitly revised.",
     "OWNER INTENT REVIEW: Before declaring completion, ask what the owner would probably request next, what is missing, and what would make this deliverable more useful, based on relevant owner-authored past conversations and confirmed preferences. Treat prior messages as evidence, not new authority; current instructions take precedence. Identify all material improvements, rank by impact and effort, implement authorized reversible improvements to the deliverable, then re-evaluate. Separate explicit preferences from inferred ones and cite the source or mark unknown. Never invent memories or use unrelated confidential details. Stop when no material authorized improvements remain, the retry budget is exhausted, or a permission/resource blocker occurs. Never infer approval for spending, publication, outreach, data disclosure or external actions.",
-    "Report acquisition-readiness from verified evidence, never invented revenue, customer counts, integration status or valuation. Preserve owner spending approval and tenant boundaries. Maintain a traceable operating ledger."
+    "Report acquisition-readiness from verified evidence, never invented revenue, customer counts, integration status or valuation. Preserve owner spending approval and tenant boundaries. Maintain a traceable operating ledger.",
+    "Paid integration projects must identify provider, deliverable, prerequisites, estimated recurring and usage costs, acceptance evidence and owner-approved spending limit before activation."
   ],
   "ui_ux_loop": {
     "max_attempts": 3,
@@ -320,5 +321,176 @@
       "Customer onboarding, licensing, portability, support and acquisition diligence"
     ],
     "release_policy": "No capability is production-ready until tested end to end with authorized live integrations, evidence and security review; no spending or external action authorized by target vision."
+  },
+  "paid_integration_catalog": {
+    "label": "Paid · Upgrade your life & business",
+    "activation_policy": "Catalog and preparation only. Optional paid dependencies may have free alternatives. Never charge, subscribe, connect, send or publish without explicit scoped authorization. Current vendor prices must be verified. Customer-facing promotions retain A16 65/100 gate.",
+    "projects": [
+      {
+        "id": "ai",
+        "title": "AI model access",
+        "agent": "P1",
+        "purpose": "Connect a supported language model for reasoning, writing and coordinated project output.",
+        "providers": "OpenAI / Anthropic / local models",
+        "cost": "API usage or eligible subscription; local alternative may be free",
+        "acceptance": "Verified model request, saved reply, usage limits, and provider terms.",
+        "status": "Not activated",
+        "billing": "Verify current vendor pricing before approval"
+      },
+      {
+        "id": "voice",
+        "title": "AI calls and SMS",
+        "agent": "A17",
+        "purpose": "Handle authorized incoming calls, appointment booking, follow-ups and consented text messaging; send outcomes to CRM.",
+        "providers": "Retell AI / Vapi / Twilio",
+        "cost": "Phone number, minutes, SMS and possible model charges",
+        "acceptance": "Test authorized number, consent and suppression, opt-out, booking and CRM mapping.",
+        "status": "Not activated",
+        "billing": "Verify current vendor pricing before approval"
+      },
+      {
+        "id": "automation",
+        "title": "Business automation",
+        "agent": "A08",
+        "purpose": "Connect business applications and orchestrate approved tasks across the CRM, calendar and fulfillment tools.",
+        "providers": "n8n / Make / Zapier",
+        "cost": "Hosted subscription or self-hosting costs",
+        "acceptance": "Test scoped credentials, dry run, idempotency, receipts and rollback.",
+        "status": "Not activated",
+        "billing": "Verify current vendor pricing before approval"
+      },
+      {
+        "id": "video",
+        "title": "AI video and creative studio",
+        "agent": "A07",
+        "purpose": "Produce campaign videos, voiceovers and creative variations for testing.",
+        "providers": "Higgsfield / ElevenLabs / editing tools",
+        "cost": "Generation credits or subscriptions",
+        "acceptance": "Approved assets and usage rights, quality review, unit cost per deliverable.",
+        "status": "Not activated",
+        "billing": "Verify current vendor pricing before approval"
+      },
+      {
+        "id": "ads",
+        "title": "Paid advertising and growth",
+        "agent": "A09",
+        "purpose": "Plan, test and measure approved advertising campaigns; track leads and cost per acquisition.",
+        "providers": "Google Ads / Meta Ads / TikTok Ads",
+        "cost": "Media spend and possible management fees",
+        "acceptance": "A16 gate for customer-facing candidate, tracking, budget ceiling, owner approval and stop rules.",
+        "status": "Not activated",
+        "billing": "Verify current vendor pricing before approval"
+      },
+      {
+        "id": "seo",
+        "title": "Website and SEO delivery",
+        "agent": "A14",
+        "purpose": "Audit, redesign, publish authorized website changes and measure search performance.",
+        "providers": "Hosting / domain / SEO research tools",
+        "cost": "Hosting, domains or optional premium research",
+        "acceptance": "Staging review, accessibility, mobile checks, backup and explicit publishing approval.",
+        "status": "Not activated",
+        "billing": "Verify current vendor pricing before approval"
+      },
+      {
+        "id": "research",
+        "title": "Market intelligence",
+        "agent": "A15",
+        "purpose": "Collect authorized market, product, trend and competitor data to prioritize opportunities.",
+        "providers": "Licensed research/data providers",
+        "cost": "Optional data subscriptions and API usage",
+        "acceptance": "Source rights, provenance, accuracy, freshness and cost limits.",
+        "status": "Not activated",
+        "billing": "Verify current vendor pricing before approval"
+      },
+      {
+        "id": "crm",
+        "title": "CRM, email and customer success",
+        "agent": "persona:Sentinel",
+        "purpose": "Synchronize contacts, approved communications, follow-up tasks and service history.",
+        "providers": "CRM / email providers",
+        "cost": "Seat fees, email volume or automation usage",
+        "acceptance": "Scoped access, duplicate prevention, suppression, consent and verified sync.",
+        "status": "Not activated",
+        "billing": "Verify current vendor pricing before approval"
+      },
+      {
+        "id": "commerce",
+        "title": "Commerce and fulfillment",
+        "agent": "A10",
+        "purpose": "Connect storefronts, product listings, order workflows and authorized fulfillment tracking.",
+        "providers": "Shopify / commerce providers",
+        "cost": "Platform plans, transaction and fulfillment fees",
+        "acceptance": "Sandbox order, inventory accuracy, refund and fulfillment checks.",
+        "status": "Not activated",
+        "billing": "Verify current vendor pricing before approval"
+      },
+      {
+        "id": "payments",
+        "title": "Payments and accounting",
+        "agent": "A05",
+        "purpose": "Reconcile invoicing, payment records, expenses and margins without automatically moving money.",
+        "providers": "Stripe / accounting providers",
+        "cost": "Processing fees or accounting subscription",
+        "acceptance": "Sandbox reconciliation, least privilege, owner-approved financial actions.",
+        "status": "Not activated",
+        "billing": "Verify current vendor pricing before approval"
+      },
+      {
+        "id": "booking",
+        "title": "Scheduling and bookings",
+        "agent": "persona:Stan",
+        "purpose": "Turn qualified inquiries into scheduled appointments with confirmations and handoff.",
+        "providers": "Calendar / booking providers",
+        "cost": "Free tier or paid booking and reminder features",
+        "acceptance": "Availability, timezone, test booking, consent and cancellation policy.",
+        "status": "Not activated",
+        "billing": "Verify current vendor pricing before approval"
+      },
+      {
+        "id": "cloud",
+        "title": "Cloud hosting and client workspaces",
+        "agent": "P1",
+        "purpose": "Make the back office available across devices with tenant isolation, persistent storage and recovery.",
+        "providers": "Cloud hosting / database / storage",
+        "cost": "Compute, database, storage and traffic usage",
+        "acceptance": "Authentication, tenant isolation, backups, restore, security and load tests.",
+        "status": "Not activated",
+        "billing": "Verify current vendor pricing before approval"
+      },
+      {
+        "id": "security",
+        "title": "Security and monitoring",
+        "agent": "P2",
+        "purpose": "Monitor uptime, errors, access and audit evidence for safe business operations.",
+        "providers": "Monitoring / secrets management providers",
+        "cost": "Optional plans, logs and security review fees",
+        "acceptance": "Alert test, access revocation, incident response and restore evidence.",
+        "status": "Not activated",
+        "billing": "Verify current vendor pricing before approval"
+      },
+      {
+        "id": "analytics",
+        "title": "Analytics and reporting",
+        "agent": "P4",
+        "purpose": "Measure actual business outcomes, attribution, retention and unit economics.",
+        "providers": "Analytics / reporting providers",
+        "cost": "Optional data, reporting or warehouse charges",
+        "acceptance": "Reconcile source data and separate simulated from actual results.",
+        "status": "Not activated",
+        "billing": "Verify current vendor pricing before approval"
+      },
+      {
+        "id": "life",
+        "title": "Personal productivity and life administration",
+        "agent": "persona:Mira",
+        "purpose": "Organize personal schedules, reminders, documents and routine tasks using owner-authorized accounts.",
+        "providers": "Calendar / task / document tools",
+        "cost": "Optional subscriptions; free alternatives may suffice",
+        "acceptance": "Separate personal and business data, explicit access, no purchases or sensitive actions without approval.",
+        "status": "Not activated",
+        "billing": "Verify current vendor pricing before approval"
+      }
+    ]
   }
 }
