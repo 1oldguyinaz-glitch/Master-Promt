@@ -1,17 +1,7 @@
-# Upload With GitHub Desktop
+# GitHub Desktop — existing Master-Promt repository
 
-1. Extract `axis-omni-commerce-github-ready.zip`.
-2. Open GitHub Desktop.
-3. Choose **File → Add local repository**.
-4. Select the extracted `axis-omni-commerce` folder.
-5. When prompted, initialize it as a repository.
-6. Use repository name: `axis-omni-commerce`.
-7. Enter an initial commit message such as:
-
-   ```text
-   Initial AXIS OMNI commerce operating system
-   ```
-
-8. Select **Publish repository**.
-9. Keep it private initially because it contains your operating framework.
-10. Add collaborators only after deciding what parts should remain proprietary.
+Do not initialize a nested repository or upload the old archive. Clone the
+existing Master-Promt repository in GitHub Desktop, fetch the audit branch,
+review the pull request and pull the approved changes. Select the full
+Master-Promt root, not the commerce subfolder. For transfer to an organization,
+see [organization handoff](../../docs/REPOSITORY_MAINTENANCE.md).

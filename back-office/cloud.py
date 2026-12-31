@@ -7,6 +7,10 @@ from functools import wraps
 from threading import Lock
 
 ROOT=Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0, str(ROOT/"axis-omni-commerce/src"))
+from agents.registry import AgentRegistry
+REGISTRY=AgentRegistry(ROOT/"axis-omni-commerce")
 app=Flask(__name__, static_folder=None)
 app.config.update(SECRET_KEY=os.environ["AXIS_SESSION_SECRET"], SESSION_COOKIE_SECURE=True,
     SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Strict", MAX_CONTENT_LENGTH=100000,
@@ -79,11 +83,7 @@ def state():
     return jsonify(agents=AGENTS,threads=threads,owner="1oldguyinaz-glitch",model=MODEL if KEY and session.get("verified") else "",configured=bool(KEY),csrf=session["csrf"],traffic=None)
 def infer(agent,messages):
     a=AGENTS[agent]
-    prompt="You are AXIS OMNI specialist "+a["name"]+". "+a["role"]+". No external tools. Never claim external execution. Distinguish facts and assumptions."
-    roles={"P0":"AXIS_OMNI","P1":"AXIS","P2":"VERITY","P3":"DIRECTOR","P4":"BEACON"}
-    if agent in roles:
-        p=ROOT/"axis-omni-commerce/prompts/roles"/(roles[agent]+".md")
-        if p.exists(): prompt+="\n"+p.read_text()[:24000]
+    prompt=REGISTRY.prompt(agent)+"\nNo external tools are connected to this chat adapter. Never claim external execution; report dependencies to AXIS OMNI and distinguish evidence from assumptions."
     payload={"model":MODEL,"instructions":prompt,"input":[{"role":m["role"],"content":m["content"][:12000]} for m in messages[-12:]],"max_output_tokens":2000,"store":False}
     with urlopen(Request("https://api.openai.com/v1/responses",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+KEY,"Content-Type":"application/json"}),timeout=60) as r: out=json.load(r)
     result="\n".join(p["text"] for x in out.get("output",[]) if x.get("type")=="message" for p in x.get("content",[]) if p.get("type")=="output_text")

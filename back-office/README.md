@@ -71,3 +71,13 @@ Example normalized event:
 ```
 
 Use up to 250 records per import. Cash metrics are all-time recorded cash, not accrual profit or guaranteed revenue. No automated provider sync, hosted owner access, consent verification, automatic CRM migration or full P&L is included. Test on desktop before real data entry. Keep all customer data and credentials outside GitHub.
+
+### Model preference and shared protocol
+
+The experimental plan adapter prefers GPT 6.2 Sol Medium only when exactly one
+matching display name is advertised by the connected provider. Otherwise it
+requires a manual selection and does not guess a model ID or reasoning setting.
+No API charge fallback is enabled. The hosted API model remains separately
+configured; subscription selection does not change API billing. Local and cloud
+model adapters inherit the same canonical agent protocol; their ordinary chat
+paths still have no external tools.

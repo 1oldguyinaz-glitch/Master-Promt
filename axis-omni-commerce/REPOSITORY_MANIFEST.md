@@ -14,7 +14,7 @@
 
 ## Specialist modules
 
-- Agent 00 through Agent 13
+- Agent 00 through Agent 17 (plus four operating personas; module files for 00–14, registry-defined assignments for 15–17)
 
 ## Schemas
 
@@ -25,6 +25,8 @@
 - Order and financial waterfall
 
 ## Operational controls
+
+- Canonical registry runtime and bounded progressive learning with AXIS OMNI and VERITY
 
 - Example policy configuration
 - Security and approval documentation

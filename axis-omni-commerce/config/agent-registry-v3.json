@@ -266,6 +266,16 @@
         "implementation or blocker",
         "verification"
       ]
+    },
+    "runtime_contract": {
+      "orchestrator": "AXIS_OMNI",
+      "verification": "VERITY",
+      "implementation": "src/orchestrator/learning.py",
+      "report_to_orchestrator_each_cycle": true,
+      "resource_resolution": "authorized scoped references, routed through AXIS OMNI",
+      "default_max_cycles": 3,
+      "persist": "workflow history and audit events",
+      "external_integrations": "require connected adapter and owner authorization"
     }
   },
   "customer_validation_gate": {
@@ -324,7 +334,7 @@
     "release_policy": "No capability is production-ready until tested end to end with authorized live integrations, evidence and security review; no spending or external action authorized by target vision."
   },
   "paid_integration_catalog": {
-    "label": "Paid · Upgrade your life & business",
+    "label": "Paid \u00b7 Upgrade your life & business",
     "activation_policy": "Catalog and preparation only. Optional paid dependencies may have free alternatives. Never charge, subscribe, connect, send or publish without explicit scoped authorization. Current vendor prices must be verified. Customer-facing promotions retain A16 65/100 gate.",
     "projects": [
       {
@@ -498,7 +508,7 @@
     "target": "Commercial operating system; target architecture, not a claim of production readiness",
     "core": "Agent workspace, project orchestration, owner intent, customer validation, CRM and operational controls; actual functionality depends on verified integrations.",
     "paid_section": {
-      "title": "Paid · Upgrade your life",
+      "title": "Paid \u00b7 Upgrade your life",
       "optional": true,
       "modules": [
         {

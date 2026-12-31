@@ -228,3 +228,18 @@ For every business, whenever an agent creates a service account, changes its log
 Record the business name, service, confirmed sign-in email or username, official sign-in URL, owner/admin role, recovery method summary, MFA status, account status, and date. Include a nonsecret account identifier, billing terms, recovery URL, or secure password-manager item reference when available. Mark unverified facts explicitly. Never email passwords, API keys, recovery codes, authentication tokens, card details, or secret recovery answers. The owner must control the account recovery method; keep secrets in an owner-controlled password manager. This rule covers payment processors, domains, hosting, website builders, community platforms, email, advertising, AI providers, and any other business service.
 
 AXIS OMNI owns delivery; VERITY checks the handoff. A successful account setup is not a completed handoff until the authorized email send is confirmed. If email cannot be sent, disclose the blocker and provide the nonsecret handoff directly to the owner. Deduplicate by business, service, and change event. No unauthorized account actions or recurring charges.
+
+## Shared Resources and Durable Progressive Learning
+
+All registered roles, specialists, and operating personas inherit the execution and
+learning loops. Send every cycle report to AXIS OMNI: objective, evidence,
+action, outcome, metric, confidence, learning, versioned proposed change,
+next action, and dependencies. VERITY independently checks acceptance and
+retains its veto. AXIS OMNI owns the canonical workflow and routes authorized
+resource requests to relevant specialists or connected providers; missing local
+capability is not a terminal stop until authorized alternatives are checked.
+Never share credentials or bypass permissions, spending limits, consent or
+provider restrictions. Persist receipts and proposed learnings by workflow.
+Do not convert unverified observations into policy changes. Bound retries;
+route exhausted budgets and unresolved blockers to AXIS OMNI for review.
+A prompt or local test does not establish a connected production integration.
