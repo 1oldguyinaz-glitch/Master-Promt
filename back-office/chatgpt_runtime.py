@@ -3,7 +3,7 @@
 No tokens in HTML, browser storage, GitHub, logs, or URLs.
 Credentials live only in this process; restart requires reauthorization.
 """
-import base64, hashlib, json, secrets, time, uuid
+import base64, hashlib, json, secrets, time, uuid, re
 from urllib.parse import urlencode, urlsplit, parse_qs
 from urllib.request import Request, urlopen
 from pathlib import Path
@@ -48,6 +48,16 @@ def start(home):
     if not registration: q["agent_name_hint"]="AXIS OMNI"
     return AUTH+"?"+urlencode(q)
 
+def preferred_model(models):
+    """Prefer an explicitly advertised Sol 6.2 Medium; never infer a provider slug."""
+    matches = []
+    for model in models:
+        label = re.sub(r"[^a-z0-9]+", " ", model.get("display_name", "").lower())
+        if all(word in label.split() for word in ("6", "2", "sol", "medium")):
+            matches.append(model["slug"])
+    return matches[0] if len(matches) == 1 else ""
+
+
 def complete(path):
     global pending,session,registration
     import jwt
@@ -73,7 +83,7 @@ def complete(path):
     catalog=_json(API+"/models",token=candidate["access_token"])
     models=[m for m in catalog.get("models",[]) if m.get("visibility")=="list" and m.get("slug")]
     if not models: raise ValueError("No eligible models")
-    candidate["model"]=models[0]["slug"]
+    candidate["model"]=preferred_model(models)
     candidate["models"]=[{"slug":m["slug"],"name":m.get("display_name",m["slug"])} for m in models]
     registration={"client_id":client,"sub":claims["sub"]}
     session=candidate
@@ -111,6 +121,8 @@ def disconnect():
     except Exception: return False
 
 def reply(instructions,messages):
+    if not session or not session.get("model"):
+        raise ValueError("Select an available model explicitly; preferred Sol Medium was not advertised.")
     payload={"model":session["model"],"instructions":instructions,"input":messages,"store":False,"stream":True}
     parts=[]; done=False
     with _request(API+"/responses",payload,access()) as r:

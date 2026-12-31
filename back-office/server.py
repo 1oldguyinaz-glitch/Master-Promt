@@ -11,6 +11,10 @@ from http.cookies import SimpleCookie
 from urllib.request import Request, urlopen
 
 ROOT=Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0, str(ROOT/"axis-omni-commerce/src"))
+from agents.registry import AgentRegistry
+REGISTRY=AgentRegistry(ROOT/"axis-omni-commerce")
 HOME=Path.home()/".master-promt-office"
 HOST="127.0.0.1"
 PORT=8765
@@ -40,12 +44,7 @@ def init():
 def reply(agent, msgs):
     if not MODEL and not chatgpt.status()['connected']: return None
     a=AGENTS[agent]
-    prompt="You are an AXIS OMNI specialist: "+a["name"]+". "+a["role"]+". You have no external tools. Never claim work was executed externally. Distinguish facts and assumptions."
-    prompt+="\n"+reg["continuous_improvement"]["owner_intent_review"]["instruction"]
-    files={"P0":"AXIS_OMNI","P1":"AXIS","P2":"VERITY","P3":"DIRECTOR","P4":"BEACON"}
-    if agent in files:
-        p=ROOT/"axis-omni-commerce/prompts/roles"/(files[agent]+".md")
-        if p.exists(): prompt+="\n"+p.read_text(encoding="utf-8")[:24000]
+    prompt=REGISTRY.prompt(agent)+"\nNo external tools are connected to this chat adapter. Never claim external execution; report dependencies to AXIS OMNI and distinguish evidence from assumptions."
     if chatgpt.status()["connected"]:
         return chatgpt.reply(prompt,msgs[-24:])
     payload={"model":MODEL,"stream":False,"messages":[{"role":"system","content":prompt}]+msgs[-24:]}

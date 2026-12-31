@@ -75,6 +75,8 @@ class AxisOmniEngine:
         return state
 
     def complete(self, state: RunState) -> RunState:
+        if state.status != RunStatus.RUNNING or state.approvals_required:
+            raise ValueError("Blocked or unapproved run cannot complete")
         state.status = RunStatus.COMPLETED
         state.stage = "COMPLETE"
         state.current_role = "AXIS_OMNI"
